@@ -26,6 +26,10 @@ Open your world’s project in your AI coding assistant and paste:
 
 > Read https://github.com/rockeymen/world-links, starting with AGENTS.md and skills/world-links/SKILL.md. Add World Links to my existing Three.js world. Preserve my renderer, first-person view, movement, routes and deployment. If adding avatar exploration, use the shared third-person follow mode. Ask me for the doorway, destination, arrival point and avatar height if you cannot infer them. Start with solo portal travel. Add multiplayer only if I opt in, and verify in two independent browser sessions.
 
+**Make it yours.** You or your AI can adjust the avatar height, move a portal, or change its destination URL. After changing a portal, test that it is reachable and that it leads to the intended world.
+
+**List your world (optional).** Email [rockeymen@gmail.com](mailto:rockeymen@gmail.com) with your world’s name, public HTTPS URL, and a cover image you can share. Without a listing, the direct URL, configured portals, and any enabled multiplayer still work. Your world just won’t appear in the shared **Worlds** directory.
+
 - [Integrate into an existing world](docs/integrate.md)
 - [Optional Cloudflare multiplayer](docs/cloudflare.md)
 - [AI integration Skill](skills/world-links/SKILL.md)
@@ -40,7 +44,7 @@ Open your world’s project in your AI coding assistant and paste:
 - A world sets its own seat limit. A full or unreachable room leaves the player in solo mode.
 - Two prebuilt stick-figure avatars and an optional basic controller. Existing movement does not need to be replaced.
 
-This is a developer preview, not a production public-chat service. No verified identity, account login, history, centralized submission, moderation service, managed TURN, or support for non-Three.js engines is included.
+This is a developer preview, not a production public-chat service. No verified identity, account login, history, automated directory submission, moderation service, managed TURN, or support for non-Three.js engines is included.
 
 ## License
 
