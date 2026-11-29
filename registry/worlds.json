@@ -28,6 +28,27 @@
       "english": "Sky Ruins",
       "image": "https://world-links-sky-ruins.rockeymen.workers.dev/cover-d.webp",
       "url": "https://world-links-sky-ruins.rockeymen.workers.dev/"
+    },
+    {
+      "key": "starry-night",
+      "name": "星月夜",
+      "english": "The Starry Night",
+      "image": "https://world-links-van-gogh.rockeymen.workers.dev/previews/starry-night.jpg",
+      "url": "https://world-links-van-gogh.rockeymen.workers.dev/starry-night/"
+    },
+    {
+      "key": "cafe-terrace",
+      "name": "夜间咖啡馆",
+      "english": "Café Terrace at Night",
+      "image": "https://world-links-van-gogh.rockeymen.workers.dev/previews/cafe-terrace.jpg",
+      "url": "https://world-links-van-gogh.rockeymen.workers.dev/cafe-terrace/"
+    },
+    {
+      "key": "wheatfield-cypresses",
+      "name": "麦田与柏树",
+      "english": "Wheat Field with Cypresses",
+      "image": "https://world-links-van-gogh.rockeymen.workers.dev/previews/wheatfield-cypresses.jpg",
+      "url": "https://world-links-van-gogh.rockeymen.workers.dev/wheatfield-cypresses/"
     }
   ]
 }
