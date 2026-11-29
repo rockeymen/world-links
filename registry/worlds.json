@@ -49,6 +49,13 @@
       "english": "Wheat Field with Cypresses",
       "image": "https://world-links-van-gogh.rockeymen.workers.dev/previews/wheatfield-cypresses.jpg",
       "url": "https://world-links-van-gogh.rockeymen.workers.dev/wheatfield-cypresses/"
+    },
+    {
+      "key": "lanterntown",
+      "name": "灯笼小镇",
+      "english": "LanternTown",
+      "image": "https://lanterntown.rockeymen.xyz/cover.jpg",
+      "url": "https://lanterntown.rockeymen.xyz/"
     }
   ]
 }
