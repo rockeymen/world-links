@@ -96,5 +96,3 @@ export function mountWorldLinks({
   dispose(){if(disposed)return;disposed=true;room?.close();for(const id of peers.keys())removePeer(id);}
  };
 }
-
-export {createTourMode} from './tour.mjs';

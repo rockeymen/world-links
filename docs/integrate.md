@@ -56,26 +56,8 @@ Use your own destinations and allowlist. B must also add World Links to read vis
 
 The built-in portal is axis-aligned and tests its aperture at sampled positions. For rotated doors or high-speed movement, use your existing collision or sweep logic instead of `door.contains`. Never place a destination spawn inside the trigger. No shared inventory, voice chat, or global player identity is provided.
 
-### Tour mode and the host default
+### Initial panel visibility
 
-The SDK is headless; it does not take over the host camera or DOM. If you offer avatar tours, ask the site owner whether direct visits start in the original site or in avatar tour mode, and whether visitors can switch or the site is always in tour mode.
-
-```js
-import { consumeArrival, createTourMode } from './sdk/index.mjs';
-const arrival = consumeArrival(); // before the router
-const tour = createTourMode({
-  arrival,
-  defaultHudExpanded: false, // a direct visit starts in the original site
-  allowTourToggle: true,     // false = tour-only, with no Exit tour button
-  onChange(active) {
-    if (active) enterAvatarTour(); // host supplies the avatar, UI and controls
-    else restoreOriginalSite();   // restore the host camera, UI and controls
-  }
-});
-// Render Start tour / Exit tour only when tour.canToggle is true.
-// Call tour.enter() or tour.exit() from those controls.
-```
-
-A portal or Worlds menu navigation must use `createTravelURL`, not an unadorned URL. A valid handoff always starts in tour mode and carries the selected avatar. Joining or leaving multiplayer is independent of this switch. A handoff is not authentication.
+The SDK is headless. Ask the owner whether the World Links panel should start expanded or folded for direct visits, then use `initialHudExpanded({ arrival, defaultHudExpanded })`. Consume the arrival before the host router. Use `createTravelURL` for both portals and the Worlds menu: a valid handoff carries the selected avatar and always opens the panel. Folding or expanding the panel changes only the UI; do not change the host's camera, avatar, controls, or multiplayer membership. A handoff is not authentication.
 
 The [public world directory](../registry/worlds.json) is available over [GitHub Raw](https://raw.githubusercontent.com/rockeymen/world-links/main/registry/worlds.json) using an unauthenticated browser GET. Use the bundled directory or the Cloudflare mirror as a fallback if Raw is unavailable. The versioned JSON lists world IDs, names, entrance URLs, and public cover URLs, not room credentials or user data.

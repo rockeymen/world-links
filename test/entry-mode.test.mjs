@@ -11,19 +11,3 @@ test('portal arrival overrides direct-visit default independently of room member
   assert.equal(Boolean(arrival.joinMultiplayer),joinMultiplayer);
  }
 });
-
-import {createTourMode} from '../sdk/tour.mjs';
-test('tour lifecycle offers a host default, portal override and an always-tour policy',()=>{
- const states=[];
- const tour=createTourMode({defaultHudExpanded:false,onChange:v=>states.push(v)});
- assert.equal(tour.active,false);
- assert.equal(tour.enter(),true);
- assert.equal(tour.exit(),true);
- assert.deepEqual(states,[false,true,false]);
- assert.equal(createTourMode({arrival:{avatar:'stick-b'},defaultHudExpanded:false}).active,true);
- const locked=createTourMode({allowTourToggle:false,defaultHudExpanded:false});
- assert.equal(locked.active,true);
- assert.equal(locked.canToggle,false);
- assert.equal(locked.exit(),false);
- assert.equal(locked.active,true);
-});
