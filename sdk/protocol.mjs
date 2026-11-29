@@ -30,6 +30,10 @@ export function readArrival(hash){
   const lang=p.get('l');
   return {...profile,...(isPortalKey(from)?{fromPortal:from}:{}),...(p.get('m')==='1'?{joinMultiplayer:true}:{}),...(['auto','zh','en'].includes(lang)?{languageMode:lang}:{})};
 }
+// Portal handoff wins over the host's preference for direct visits; unrelated to the room connection.
+export function initialHudExpanded({arrival,defaultHudExpanded=true}={}){
+ return arrival!=null||defaultHudExpanded!==false;
+}
 export function pointInPortal(p,trigger){
   return Math.abs(p.x-trigger.x)<=trigger.width/2&&Math.abs(p.z-trigger.z)<=trigger.depth/2&&Math.abs(p.y-(trigger.y??0))<=(trigger.height??2);
 }

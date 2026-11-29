@@ -32,7 +32,7 @@ Open your world’s project in your AI coding assistant and paste:
 
 ## What works today
 
-- Travel between explicitly configured HTTPS worlds. No central login or directory is required.
+- Travel between explicitly configured HTTPS worlds. The optional [public registry](registry/worlds.json) can be fetched via GitHub Raw; portals do not require it or a central login.
 - Carry a temporary guest nickname, avatar and language choice through portals. Each destination chooses the arrival point.
 - Optional in-room position and animation sync, and short text messages. WebRTC can send movement directly; WebSocket relays when direct connection is unavailable. Chat and signaling go through the room.
 - A world sets its own seat limit. A full or unreachable room leaves the player in solo mode.

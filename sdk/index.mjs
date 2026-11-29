@@ -4,7 +4,7 @@ import {guestProfile,portalUrl,readArrival} from './protocol.mjs';
 export {createAvatar} from './avatar.mjs';
 export {createController} from './controller.mjs';
 export {createPortal} from './portal.mjs';
-export {guestProfile,portalUrl,readArrival,portalArrival} from './protocol.mjs';
+export {guestProfile,portalUrl,readArrival,portalArrival,initialHudExpanded} from './protocol.mjs';
 
 const MARK='#wl-transfer:';
 const LOCAL=new Set(['localhost','127.0.0.1','[::1]']);
@@ -96,3 +96,5 @@ export function mountWorldLinks({
   dispose(){if(disposed)return;disposed=true;room?.close();for(const id of peers.keys())removePeer(id);}
  };
 }
+
+export {createTourMode} from './tour.mjs';

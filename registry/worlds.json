@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "worlds": [
+    {
+      "key": "a",
+      "name": "雾松湖",
+      "english": "Pine Lake",
+      "image": "https://world-links-pine-lake.rockeymen.workers.dev/cover-a.webp",
+      "url": "https://world-links-pine-lake.rockeymen.workers.dev/"
+    },
+    {
+      "key": "b",
+      "name": "赤砂谷",
+      "english": "Ember Canyon",
+      "image": "https://world-links-ember-canyon.rockeymen.workers.dev/cover-b.webp",
+      "url": "https://world-links-ember-canyon.rockeymen.workers.dev/"
+    },
+    {
+      "key": "c",
+      "name": "晨光都会",
+      "english": "Daybreak City",
+      "image": "https://world-links-daybreak-city.rockeymen.workers.dev/cover-c.webp",
+      "url": "https://world-links-daybreak-city.rockeymen.workers.dev/"
+    },
+    {
+      "key": "d",
+      "name": "浮空遗迹",
+      "english": "Sky Ruins",
+      "image": "https://world-links-sky-ruins.rockeymen.workers.dev/cover-d.webp",
+      "url": "https://world-links-sky-ruins.rockeymen.workers.dev/"
+    }
+  ]
+}
