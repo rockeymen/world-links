@@ -1,7 +1,9 @@
 ---
 name: world-links
-description: Connect an existing Three.js browser world to another HTTPS world with a portal. Optionally self-host guest multiplayer in the world's Cloudflare account. Preserve host scene, renderer, camera and controls.
+description: Connect or upgrade existing Three.js worlds with World Links portals and optional self-hosted guest multiplayer. Validate arrivals, camera and controls, and the shared interface without replacing the host world.
 ---
+
+For an upgrade or regression fix, read [Upgrade and verify](references/upgrade-and-verify.md) before editing. It covers strict Sky Hub camera matching when requested, real door traversal, input ownership, and release checks across all changed worlds. Keep the existing camera otherwise.
 
 1. Inspect the host project. Find the entry point, Three.js version, scene, camera, render loop, authoritative player pose, coordinates, spawn/teleport API, routing and deployment config. Do not generate a replacement world.
 2. Ask about missing product decisions: what other world to link to, where to place the door, arrival location and facing, avatar height in scene units, solo or optional multiplayer. Resolve reversible details using the existing scene conventions. Ask whether the World Links panel starts expanded or folded for direct visits. The portal and Worlds menu always open it on arrival. Folding only changes the UI, never avatars, controls, or multiplayer.
