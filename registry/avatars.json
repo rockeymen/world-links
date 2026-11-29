@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "avatars": [
+    {
+      "id": "https://github.com/rockeymen/world-links#stick-a",
+      "name": "男火柴人",
+      "english": "Dark stick figure",
+      "file": "registry/avatars/stick-a-v1.json",
+      "color": "#182a31"
+    },
+    {
+      "id": "https://github.com/rockeymen/world-links#stick-b",
+      "name": "女火柴人",
+      "english": "Pink stick figure",
+      "file": "registry/avatars/stick-b-v1.json",
+      "color": "#ff80ab"
+    }
+  ]
+}

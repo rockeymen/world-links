@@ -1,7 +1,7 @@
+import {legacyAvatarId} from './avatar-id.mjs';
 import * as T from 'three';
 export function createAvatar(){
   const root=new T.Group(), slope=new T.Group();root.add(slope);
-  const variants=['stick-a','stick-b'];
   let style='stick-a';
   const ink=new T.MeshStandardMaterial({color:0x16313a,roughness:.75});
   const geo=new T.CylinderGeometry(.043,.043,1,8), skull=new T.SphereGeometry(.134,14,10);
@@ -43,5 +43,5 @@ export function createAvatar(){
     }
     slope.rotation.x=state==='run'?-.16:0;
   }
-  return {root,animate,setStyle(id){style=variants.includes(id)?id:variants[0];ink.color.setHex(style==='stick-b'?0xff80ab:0x16313a);ties.color.setHex(style==='stick-b'?0xc84b7a:0xb55f57);},dispose(){geo.dispose();skull.dispose();bead.dispose();ink.dispose();ties.dispose();}};
+  return {root,animate,setStyle(id){style=legacyAvatarId(id);ink.color.setHex(style==='stick-b'?0xff80ab:0x16313a);ties.color.setHex(style==='stick-b'?0xc84b7a:0xb55f57);},dispose(){geo.dispose();skull.dispose();bead.dispose();ink.dispose();ties.dispose();}};
 }

@@ -1,7 +1,11 @@
+import {createAvatar as createCatalogAvatar} from './catalog-avatar.mjs';
 import {createAvatar} from './avatar.mjs';
 import {joinRoom} from './room.mjs';
 import {guestProfile,portalUrl,readArrival} from './protocol.mjs';
 export {createAvatar} from './avatar.mjs';
+export {createCatalogAvatar};
+export {AVATAR_CATALOG_URL,BUILTIN_AVATARS,createAvatarLibrary,sharedAvatars} from './avatar-catalog.mjs';
+export {canonicalAvatarId,validAvatarId} from './avatar-id.mjs';
 export {createController} from './controller.mjs';
 export {createPortal} from './portal.mjs';
 export {guestProfile,portalUrl,readArrival,portalArrival,initialHudExpanded} from './protocol.mjs';
@@ -36,11 +40,12 @@ function validateRoomURL(value,allowLocal){
 
 // Keep authoritative local pose, the camera, collisions and render loop in the host app.
 export function mountWorldLinks({
- scene, roomURL, allowLocal=false, profile, arrival, avatarHeight=1.72, rtc=true, iceServers=[],
+ scene, roomURL, allowLocal=false, profile, arrival, avatarHeight=1.72, avatarLibrary, rtc=true, iceServers=[],
  onState=()=>{}, onChat=()=>{}, onPeerLeave=()=>{},
  navigate=url=>globalThis.location.assign(url.href)
 }={}){
  if(!scene?.add)throw new TypeError('A Three.js Scene is required');
+ if(avatarLibrary)void avatarLibrary.refresh();
  const endpoint=validateRoomURL(roomURL,allowLocal), peers=new Map();
  let current=guestProfile({...profile,...arrival}), room=null, disposed=false, mode='solo';
  const height=Number.isFinite(avatarHeight)&&avatarHeight>0?avatarHeight:1.72;
@@ -52,7 +57,7 @@ export function mountWorldLinks({
  function addPeer(id,info){
   let p=peers.get(id);
   if(!p){
-   const actor=createAvatar();actor.root.visible=false;
+   const actor=avatarLibrary?createCatalogAvatar({library:avatarLibrary}):createAvatar();actor.root.visible=false;
    actor.root.scale.setScalar(height/1.72);scene.add(actor.root);
    p={actor,pose:null};peers.set(id,p);
   }

@@ -36,6 +36,8 @@ Open your world’s project in your AI coding assistant and paste:
 - [Upgrade and verify existing worlds](skills/world-links/references/upgrade-and-verify.md)
 - [Set the player movement area](docs/movement-bounds.md)
 
+- [Avatar directory and model format](docs/avatar-catalog.md)
+
 ## What works today
 
 - Travel between explicitly configured HTTPS worlds. The optional [public registry](registry/worlds.json) can be fetched via GitHub Raw; portals do not require it or a central login.

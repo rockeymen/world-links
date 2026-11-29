@@ -36,6 +36,8 @@
 - [现有世界的改版与回归检查](skills/world-links/references/upgrade-and-verify.md)
 - [设置角色活动范围](docs/movement-bounds.md)
 
+- [共享形象目录和模型格式](docs/avatar-catalog.md)
+
 ## 目前支持什么？
 
 - 在明确配置的 HTTPS 世界之间传送。可选的[公开世界目录](registry/worlds.json)可通过 GitHub Raw 获取；传送门不依赖目录，也不要求统一登录。

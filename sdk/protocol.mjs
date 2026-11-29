@@ -1,7 +1,8 @@
+import {acceptedAvatarId,legacyAvatarId,validAvatarId} from './avatar-id.mjs';
 export const AVATARS=Object.freeze(['stick-a','stick-b']);
 export function guestProfile(value={}){
   if(!value||typeof value!=='object')value={};
-  return {avatar:AVATARS.includes(value.avatar)?value.avatar:AVATARS[0],
+  return {avatar:acceptedAvatarId(value.avatar),
     nickname:typeof value.nickname==='string'?Array.from(value.nickname.trim().replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/gu,'')).slice(0,24).join('')||'游客':'游客'};
 }
 function checkedWorld(world,allowLocal=false){
@@ -14,7 +15,8 @@ export function portalUrl(world,profile,options={}){
   const url=checkedWorld(world,options.allowLocal);
   // This is a visual hint, not identity or authentication. Keep it out of server logs.
   const p=guestProfile(profile);
-  const handoff=new URLSearchParams({wl:'1',a:p.avatar,n:p.nickname});
+  const handoff=new URLSearchParams({wl:'1',a:legacyAvatarId(p.avatar),n:p.nickname});
+  if(validAvatarId(p.avatar))handoff.set('aid',p.avatar);
   if(['auto','zh','en'].includes(options.languageMode))handoff.set('l',options.languageMode);
   if(options.joinMultiplayer===true)handoff.set('m','1');
   if(isPortalKey(options.fromPortal))handoff.set('from',options.fromPortal);
@@ -26,7 +28,7 @@ export function readArrival(hash){
   if(typeof hash!=='string'||hash.length>1024)return null;
   const p=new URLSearchParams(hash.replace(/^#/,''));
   if(p.get('wl')!=='1')return null;
-  const profile=guestProfile({avatar:p.get('a'),nickname:p.get('n')}), from=p.get('from');
+  const profile=guestProfile({avatar:validAvatarId(p.get('aid'))?p.get('aid'):p.get('a'),nickname:p.get('n')}), from=p.get('from');
   const lang=p.get('l');
   return {...profile,...(isPortalKey(from)?{fromPortal:from}:{}),...(p.get('m')==='1'?{joinMultiplayer:true}:{}),...(['auto','zh','en'].includes(lang)?{languageMode:lang}:{})};
 }

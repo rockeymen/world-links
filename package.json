@@ -9,6 +9,7 @@
   "exports": {
     ".": "./sdk/index.mjs",
     "./avatar": "./sdk/avatar.mjs",
+    "./avatar-catalog": "./sdk/avatar-catalog.mjs",
     "./controller": "./sdk/controller.mjs",
     "./portal": "./sdk/portal.mjs",
     "./protocol": "./sdk/protocol.mjs",
