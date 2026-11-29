@@ -43,5 +43,5 @@ export function createAvatar(){
     }
     slope.rotation.x=state==='run'?-.16:0;
   }
-  return {root,animate,setStyle(id){style=variants.includes(id)?id:variants[0];},dispose(){geo.dispose();skull.dispose();bead.dispose();ink.dispose();ties.dispose();}};
+  return {root,animate,setStyle(id){style=variants.includes(id)?id:variants[0];ink.color.setHex(style==='stick-b'?0xff80ab:0x16313a);ties.color.setHex(style==='stick-b'?0xc84b7a:0xb55f57);},dispose(){geo.dispose();skull.dispose();bead.dispose();ink.dispose();ties.dispose();}};
 }
