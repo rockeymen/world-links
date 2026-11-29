@@ -1,0 +1,22 @@
+{
+  "name": "world-links",
+  "version": "0.2.3",
+  "description": "Portals and optional guest multiplayer for independently hosted Three.js worlds.",
+  "type": "module",
+  "private": true,
+  "license": "BSD-3-Clause",
+  "engines": {"node": ">=22"},
+  "exports": {
+    ".": "./sdk/index.mjs",
+    "./avatar": "./sdk/avatar.mjs",
+    "./controller": "./sdk/controller.mjs",
+    "./portal": "./sdk/portal.mjs",
+    "./protocol": "./sdk/protocol.mjs",
+    "./room": "./sdk/room.mjs",
+    "./i18n": "./sdk/i18n.mjs"
+  },
+  "files": ["sdk", "cloudflare", "room", "docs", "skills", "AGENTS.md", "README.md", "LICENSE"],
+  "peerDependencies": {"three": ">=0.180.0 <0.188.0"},
+  "devDependencies": {"three": "0.187.0"},
+  "scripts": {"test": "node --test"}
+}

@@ -1,0 +1,35 @@
+# World Links · 世界连线
+
+Add portals and optional guest multiplayer to a Three.js world you already own. Your world stays on your domain, and your app keeps its renderer, camera, controls and assets. Each participating world can run its own Cloudflare room.
+
+把已经做好的 Three.js 世界连起来，不用迁移场景，也不用重写控制器。游客可以带着形象和昵称穿门；原本在线的话，抵达时自动尝试加入对方房间。
+
+**This repository contains the SDK, the optional room server, and an AI integration Skill. It does not contain the source scenes or assets of the public playtest.**
+
+## Start with your AI coding assistant
+
+Open your world’s project in your AI coding assistant and paste:
+
+> Read https://github.com/rockeymen/world-links, starting with AGENTS.md and skills/world-links/SKILL.md. Add World Links to my existing Three.js world. Preserve my renderer, camera, movement, routes and deployment. Ask me for the doorway, destination, arrival point and avatar height if you cannot infer them. Start with solo portal travel. Add multiplayer only if I opt in, and verify in two independent browser sessions.
+
+中文可以直接说：
+
+> 阅读 https://github.com/rockeymen/world-links 的 AGENTS.md 和接入 Skill。把世界连线接入我的 Three.js 世界，保留现有画面、相机、移动和路由。先接单人传送门；联机先问我，要部署到我自己的 Cloudflare 账户。最后用两个浏览器会话验证。
+
+- [Integrate into an existing world / 开发者接入文档](docs/integrate.md)
+- [Optional Cloudflare multiplayer / 自托管联机](docs/cloudflare.md)
+- [AI integration Skill / AI 接入流程](skills/world-links/SKILL.md)
+
+## What works today
+
+- Travel between explicitly configured HTTPS worlds. No central login or directory is required.
+- Carry a temporary guest nickname, avatar and language choice through portals. Each destination chooses the arrival point.
+- Optional in-room position and animation sync, and short text messages. WebRTC can send movement directly; WebSocket relays when direct connection is unavailable. Chat and signaling go through the room.
+- A world sets its own seat limit. A full or unreachable room leaves the player in solo mode.
+- Two prebuilt stick-figure avatars and an optional basic controller. Existing movement does not need to be replaced.
+
+This is a developer preview, not a production public-chat service. No verified identity, account login, history, centralized submission, moderation service, managed TURN, or support for non-Three.js engines is included.
+
+## License
+
+[BSD 3-Clause](LICENSE) for the code and documents in this repository. Three.js is a separate dependency under its own license. External worlds and their assets remain with their respective owners.
