@@ -35,7 +35,7 @@ test('host client integrates room events, renders remote avatars, preserves onli
  try{
   const scene=new Scene(),state=[],chats=[];
   let traveled;
-  const links=mountWorldLinks({scene,roomURL:'wss://room.example/room',rtc:false,navigate:u=>traveled=u,onState:s=>state.push(s),onChat:m=>chats.push(m)});
+  const links=mountWorldLinks({scene,roomURL:'wss://room.example/room',chatMode:'free',rtc:false,navigate:u=>traveled=u,onState:s=>state.push(s),onChat:m=>chats.push(m)});
   assert.equal(links.connect(),true);
   const s=sockets[0];s.onopen();
   assert.equal(s.sent[0].t,'hello');

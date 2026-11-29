@@ -3,6 +3,7 @@ main = "worker.mjs"
 compatibility_date = "2026-11-28"
 
 [vars]
+WL_CHAT_MODE = "preset"
 WORLD_ORIGIN = "https://world.example.com"
 WL_MAX_PLAYERS = "2"
 WL_RELAY_BUDGET = "1440"

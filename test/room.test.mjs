@@ -8,7 +8,7 @@ const init=(room)=>{
  return {frames,closed,s,send:o=>s?.receive(JSON.stringify(o))};
 };
 test('capacity, signal targeting, sender identity, chat limits, cleanup',()=>{
- let now=60_000; const room=createRoom({now:()=>now}),a=init(room),b=init(room);
+ let now=60_000; const room=createRoom({now:()=>now,chatMode:"free"}),a=init(room),b=init(room);
  a.send(hello);b.send(hello);const denied=init(room);
  assert.equal(denied.frames[0].reason,'full');assert.equal(denied.closed[0][0],4004);
  const aId=a.frames[0].id,bId=b.frames[0].id;

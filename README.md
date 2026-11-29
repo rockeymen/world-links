@@ -48,6 +48,8 @@ Open your world’s project in your AI coding assistant and paste:
 
 This is a developer preview, not a production public-chat service. No verified identity, account login, history, automated directory submission, moderation service, managed TURN, or support for non-Three.js engines is included.
 
+See [room communication modes](docs/communication.md).
+
 ## License
 
 [BSD 3-Clause](LICENSE) for the code and documents in this repository. Three.js is a separate dependency under its own license. External worlds and their assets remain with their respective owners.
