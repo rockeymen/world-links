@@ -4,7 +4,17 @@ Add portals and optional guest multiplayer to a Three.js world you already own. 
 
 把已经做好的 Three.js 世界连起来，不用迁移场景，也不用重写控制器。游客可以带着形象和昵称穿门；原本在线的话，抵达时自动尝试加入对方房间。
 
-**This repository contains the SDK, the optional room server, and an AI integration Skill. It does not contain the source scenes or assets of the public playtest.**
+**This repository contains the SDK, the optional room server, and AI Skills for first-time deployment and integration. It does not contain the source scenes or assets of the public playtest.**
+
+## Not online yet? / 还没部署？
+
+Open your local site in an AI coding assistant and paste:
+
+> Read https://github.com/rockeymen/world-links/blob/main/skills/deploy-world-cloudflare/SKILL.md and follow it to publish this project to a new Cloudflare Workers site in my account. Start with static hosting only.
+
+> 读取 https://github.com/rockeymen/world-links/blob/main/skills/deploy-world-cloudflare/SKILL.md，帮我把当前本地项目部署到我自己的 Cloudflare。先只上静态网站，不开联机，不改域名。
+
+The assistant builds and checks the site. If necessary, sign into Cloudflare to authorize Wrangler in your browser. You don't need a custom domain. [First-deploy Skill / 首次部署流程](skills/deploy-world-cloudflare/SKILL.md)
 
 ## Start with your AI coding assistant
 
