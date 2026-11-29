@@ -29,6 +29,7 @@ Open your world’s project in your AI coding assistant and paste:
 - [Integrate into an existing world / 开发者接入文档](docs/integrate.md)
 - [Optional Cloudflare multiplayer / 自托管联机](docs/cloudflare.md)
 - [AI integration Skill / AI 接入流程](skills/world-links/SKILL.md)
+- [Set the player movement area / 设置角色活动范围](docs/movement-bounds.md)
 
 ## What works today
 
