@@ -1,6 +1,6 @@
 # World Links · 世界连线
 
-Add portals and optional guest multiplayer to a Three.js world you already own. Your world stays on your domain, and your app keeps its renderer, camera, controls and assets. Each participating world can run its own Cloudflare room.
+Add portals and optional guest multiplayer to a Three.js world you already own. Your world stays on your domain, and your app keeps its renderer, first-person camera, controls and assets. Each participating world can run its own Cloudflare room.
 
 把已经做好的 Three.js 世界连起来，不用迁移场景，也不用重写控制器。游客可以带着形象和昵称穿门；原本在线的话，抵达时自动尝试加入对方房间。
 
@@ -20,11 +20,11 @@ The assistant builds and checks the site. If necessary, sign into Cloudflare to 
 
 Open your world’s project in your AI coding assistant and paste:
 
-> Read https://github.com/rockeymen/world-links, starting with AGENTS.md and skills/world-links/SKILL.md. Add World Links to my existing Three.js world. Preserve my renderer, camera, movement, routes and deployment. Ask me for the doorway, destination, arrival point and avatar height if you cannot infer them. Start with solo portal travel. Add multiplayer only if I opt in, and verify in two independent browser sessions.
+> Read https://github.com/rockeymen/world-links, starting with AGENTS.md and skills/world-links/SKILL.md. Add World Links to my existing Three.js world. Preserve my renderer, first-person view, movement, routes and deployment. If adding avatar exploration, use the shared third-person follow mode. Ask me for the doorway, destination, arrival point and avatar height if you cannot infer them. Start with solo portal travel. Add multiplayer only if I opt in, and verify in two independent browser sessions.
 
 中文可以直接说：
 
-> 阅读 https://github.com/rockeymen/world-links 的 AGENTS.md 和接入 Skill。把世界连线接入我的 Three.js 世界，保留现有画面、相机、移动和路由。先接单人传送门；联机先问我，要部署到我自己的 Cloudflare 账户。最后用两个浏览器会话验证。
+> 阅读 https://github.com/rockeymen/world-links 的 AGENTS.md 和接入 Skill。把世界连线接入我的 Three.js 世界，保留现有画面、第一人称视角、移动和路由；如果加入角色游览，默认用共用的第三人称跟随模式。先接单人传送门；联机先问我，要部署到我自己的 Cloudflare 账户。最后用两个浏览器会话验证。
 
 - [Integrate into an existing world / 开发者接入文档](docs/integrate.md)
 - [Optional Cloudflare multiplayer / 自托管联机](docs/cloudflare.md)

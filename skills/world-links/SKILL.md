@@ -3,7 +3,9 @@ name: world-links
 description: Connect or upgrade existing Three.js worlds with World Links portals and optional self-hosted guest multiplayer. Validate arrivals, camera and controls, and the shared interface without replacing the host world.
 ---
 
-For an upgrade or regression fix, read [Upgrade and verify](references/upgrade-and-verify.md) before editing. It covers strict Sky Hub camera matching when requested, real door traversal, input ownership, and release checks across all changed worlds. Keep the existing camera otherwise.
+When adding or fixing avatar-based World Links exploration, use the [shared third-person follow/orbit mode](references/sky-hub-orbit.mjs) as the default in the World Links experience. No request to match a named demo is needed. Keep each world's own spawn, opening direction, collision geometry and first-person controls. Respect an explicit author override. A portal-only, hosting-only, or unrelated patch does not change the host camera.
+
+Read [Integration and regression checks](references/upgrade-and-verify.md) before wiring avatar exploration or changing camera, movement, doors, or room UI.
 
 1. Inspect the host project. Find the entry point, Three.js version, scene, camera, render loop, authoritative player pose, coordinates, spawn/teleport API, routing and deployment config. Do not generate a replacement world.
 2. Ask about missing product decisions: what other world to link to, where to place the door, arrival location and facing, avatar height in scene units, solo or optional multiplayer. Resolve reversible details using the existing scene conventions. Ask whether the World Links panel starts expanded or folded for direct visits. The portal and Worlds menu always open it on arrival. Folding only changes the UI, never avatars, controls, or multiplayer.
