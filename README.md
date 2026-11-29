@@ -6,6 +6,14 @@ Add portals and optional guest multiplayer to a Three.js world you already own. 
 
 **This repository contains the SDK, the optional room server, and AI Skills for first-time deployment and integration. It does not contain the source scenes or assets of the public playtest.**
 
+## Live demo / 在线演示
+
+**[Explore Sky Hub / 试玩浮空枢纽](https://nexus.rockeymen.xyz/)**
+
+Walk through a portal to visit another world, or select **Join Room** to try guest multiplayer.
+
+走进传送门可以前往其他世界；点击「加入房间」可体验游客联机。
+
 ## Not online yet? / 还没部署？
 
 Open your local site in an AI coding assistant and paste:
