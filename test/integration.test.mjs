@@ -35,16 +35,16 @@ test('host client integrates room events, renders remote avatars, preserves onli
  try{
   const scene=new Scene(),state=[],chats=[];
   let traveled;
-  const links=mountWorldLinks({scene,roomURL:'wss://room.example/room',chatMode:'free',rtc:false,navigate:u=>traveled=u,onState:s=>state.push(s),onChat:m=>chats.push(m)});
+  const links=mountWorldLinks({scene,roomURL:'wss://room.example/room',rtc:false,navigate:u=>traveled=u,onState:s=>state.push(s),onPhrase:m=>chats.push(m)});
   assert.equal(links.connect(),true);
   const s=sockets[0];s.onopen();
   assert.equal(s.sent[0].t,'hello');
   s.receive({t:'welcome',v:1,id:'self',peers:[{id:'peer',profile:{nickname:'Peer',avatar:'stick-b'}}]});
   s.receive({t:'pose',id:'peer',pose:{x:1,y:0,z:2,yaw:0,state:'walk',n:1}});
   assert.equal(scene.children.length,1);assert.equal(scene.children[0].visible,true);
-  s.receive({t:'chat',id:'peer',text:'<b>plain text</b>'});
-  assert.equal(chats[0].text,'<b>plain text</b>');assert.equal(chats[0].profile.nickname,'Peer');
-  assert.equal(links.sendChat('hello'),true);
+  s.receive({t:'phrase',id:'peer',phrase:'hello'});
+  assert.equal(chats[0].phrase,'hello');assert.equal(chats[0].profile.nickname,'Peer');
+  assert.equal(links.sendPhrase('hello'),true);
   links.update({x:0,y:0,z:0,yaw:0,state:'idle'},1/60,1000);
   assert.equal(s.sent.at(-1).t,'pose');
   links.travel({url:'https://two.example/'});

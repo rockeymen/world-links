@@ -18,7 +18,7 @@ export default {
 export class WorldRoom extends DurableObject {
  constructor(ctx,env){
   super(ctx,env);
-  this.room=createRoom({capacity:roomCapacity(env.WL_MAX_PLAYERS),chatMode:env.WL_CHAT_MODE,maxRelayPerMinute:bounded(env.WL_RELAY_BUDGET,1440,0,1440),
+  this.room=createRoom({capacity:roomCapacity(env.WL_MAX_PLAYERS),maxRelayPerMinute:bounded(env.WL_RELAY_BUDGET,1440,0,1440),
     sessionMs:bounded(env.WL_SESSION_MS,1800000,10000,1800000)});
  }
  fetch(req){

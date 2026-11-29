@@ -42,13 +42,13 @@ Open your world’s project in your AI coding assistant and paste:
 
 - Travel between explicitly configured HTTPS worlds. The optional [public registry](registry/worlds.json) can be fetched via GitHub Raw; portals do not require it or a central login.
 - Carry a temporary guest nickname, avatar and language choice through portals. Each destination chooses the arrival point.
-- Optional in-room position and animation sync, and short text messages. WebRTC can send movement directly; WebSocket relays when direct connection is unavailable. Chat and signaling go through the room.
+- Optional in-room position and animation sync, and five preset phrases. WebRTC can send movement directly; WebSocket relays when direct connection is unavailable. Preset phrases and signaling go through the room.
 - A world sets its own seat limit. A full or unreachable room leaves the player in solo mode.
 - Two prebuilt stick-figure avatars and an optional basic controller. Existing movement does not need to be replaced.
 
 This is a developer preview, not a production public-chat service. No verified identity, account login, history, automated directory submission, moderation service, managed TURN, or support for non-Three.js engines is included.
 
-See [room communication modes](docs/communication.md).
+See [preset room communication](docs/communication.md).
 
 ## License
 

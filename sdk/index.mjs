@@ -5,7 +5,7 @@ import {guestProfile,portalUrl,readArrival} from './protocol.mjs';
 export {createAvatar} from './avatar.mjs';
 export {createCatalogAvatar};
 export {AVATAR_CATALOG_URL,BUILTIN_AVATARS,createAvatarLibrary,sharedAvatars} from './avatar-catalog.mjs';
-export {PHRASES,PHRASE_IDS,phraseText,communicationMode,mountPresetCommunication} from './communication.mjs';
+export {PHRASES,PHRASE_IDS,phraseText,mountPresetCommunication} from './communication.mjs';
 export {canonicalAvatarId,validAvatarId} from './avatar-id.mjs';
 export {createController} from './controller.mjs';
 export {createPortal} from './portal.mjs';
@@ -41,8 +41,8 @@ function validateRoomURL(value,allowLocal){
 
 // Keep authoritative local pose, the camera, collisions and render loop in the host app.
 export function mountWorldLinks({
- scene, roomURL, allowLocal=false, profile, arrival, avatarHeight=1.72, avatarLibrary, chatMode, rtc=true, iceServers=[],
- onState=()=>{}, onChat=()=>{}, onPhrase=()=>{}, onPeerLeave=()=>{},
+ scene, roomURL, allowLocal=false, profile, arrival, avatarHeight=1.72, avatarLibrary, rtc=true, iceServers=[],
+ onState=()=>{}, onPhrase=()=>{}, onPeerLeave=()=>{},
  navigate=url=>globalThis.location.assign(url.href)
 }={}){
  if(!scene?.add)throw new TypeError('A Three.js Scene is required');
@@ -72,10 +72,9 @@ export function mountWorldLinks({
   if(disposed||room)return false;
   if(!endpoint){handleState('solo',0,false,'offline');return false;}
   try{
-   room=joinRoom({url:endpoint,rtc,iceServers,chatMode,getProfile:()=>current,onMode:handleState,onPeer:addPeer,onLeave:removePeer,
+   room=joinRoom({url:endpoint,rtc,iceServers,getProfile:()=>current,onMode:handleState,onPeer:addPeer,onLeave:removePeer,
    onPose(id,pose){const p=peers.get(id);if(!p)return;if(!p.pose)p.actor.root.position.set(pose.x,pose.y,pose.z);p.pose=pose;p.actor.root.visible=true;},
-   onPhrase(id,phrase){const p=peers.get(id);onPhrase({id,phrase,profile:id?p?.profile:current,avatar:p?.actor.root??null});},
-   onChat(id,text){if(text){const p=peers.get(id);onChat({id,text,profile:id?p?.profile:current,avatar:p?.actor.root??null});}}});
+   onPhrase(id,phrase){const p=peers.get(id);onPhrase({id,phrase,profile:id?p?.profile:current,avatar:p?.actor.root??null});}});
    return true;
   }catch{handleState('solo',0,false,'offline');return false;}
  }
@@ -86,7 +85,6 @@ export function mountWorldLinks({
   connect, leave(){room?.close();},
   setProfile(patch){current=guestProfile({...current,...patch});room?.profile(current);return {...current};},
   sendPhrase(id){return room?.phrase(id)??false;},
-  sendChat(text){return room?.chat(text)??false;},
   travel(world,{fromPortal,languageMode}={}){
    if(disposed)return;
    navigate(createTravelURL(world,current,{allowLocal,fromPortal,languageMode,joinMultiplayer:mode==='online'}));

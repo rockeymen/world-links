@@ -1,9 +1,9 @@
 # Integrate into your existing world
 
-From the host repository, install the tested snapshot:
+From the host repository, install the current preset-only toolkit (the lockfile records the resolved commit):
 
 ```sh
-npm install github:rockeymen/world-links#v0.2.3
+npm install github:rockeymen/world-links#main
 ```
 
 Keep a single Three.js version in the host. For a static no-build host, copy the `sdk` directory and `LICENSE` instead and use the host's import map for `three`. No default renderer, controls, world assets, global CSS, or accounts are installed.
@@ -24,7 +24,6 @@ const links = mountWorldLinks({
   scene, arrival, avatarHeight: 1.72,
   roomURL,
   onState: state => updateYourJoinUI(state),
-  chatMode: "preset",
   onPhrase: ({phrase, avatar, profile}) => showYourTextBubble({text: phraseText(phrase, "en"), avatar, profile})
 });
 const door = createPortal({ scene, world: destination, position: [8, 0, 2] });
@@ -53,7 +52,7 @@ startWorld(frame);
 
 Use your own destinations and allowlist. B must also add World Links to read visitor information; a normal site still navigates, but can't restore the guest appearance or join a room. The package restores the original URL fragment after consuming its handoff, for destinations with fragment routers. The metadata is a visual preference and requested mode, not authentication. Do not put secrets in any URL.
 
-`links.profile` gives the sanitized nickname and avatar; apply this to your local character or use `createAvatar()` / `createController()` if you don't already have one. `setProfile({nickname,avatar})` sends changes to the room. Presets are `stick-a` and `stick-b`. For [room communication](communication.md), use `onPhrase` in the default preset mode, or `onChat` only after explicitly opting into free text. Render text using `textContent`, use existing UI or project the remote Three.js object above the avatar, and set a display timeout. For SPA teardown call `links.dispose()`; clean up host listeners and the portal objects from the scene. For page navigation, close active connections on `pagehide`; if you support a back-forward cache restore, deliberately restore only a connection that was active before navigation.
+`links.profile` gives the sanitized nickname and avatar; apply this to your local character or use `createAvatar()` / `createController()` if you don't already have one. `setProfile({nickname,avatar})` sends changes to the room. Presets are `stick-a` and `stick-b`. For [room communication](communication.md), use `onPhrase` for the five supported preset phrases. Free text is not supported. Render text using `textContent`, use existing UI or project the remote Three.js object above the avatar, and set a display timeout. For SPA teardown call `links.dispose()`; clean up host listeners and the portal objects from the scene. For page navigation, close active connections on `pagehide`; if you support a back-forward cache restore, deliberately restore only a connection that was active before navigation.
 
 The built-in portal is axis-aligned and tests its aperture at sampled positions. For rotated doors or high-speed movement, use your existing collision or sweep logic instead of `door.contains`. Never place a destination spawn inside the trigger. No shared inventory, voice chat, or global player identity is provided.
 

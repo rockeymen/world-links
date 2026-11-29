@@ -1,8 +1,7 @@
-import {communicationMode,validPhrase} from './communication.mjs';
-import {VERSION,decode,pose,chat,profile} from './room-protocol.mjs';
-export function joinRoom({url,getProfile,onMode,onPeer,onLeave,onPose,onChat=()=>{},onPhrase=()=>{},chatMode,rtc=true,iceServers=[]}){
+import {validPhrase} from './communication.mjs';
+import {VERSION,decode,pose,profile} from './room-protocol.mjs';
+export function joinRoom({url,getProfile,onMode,onPeer,onLeave,onPose,onPhrase=()=>{},rtc=true,iceServers=[]}){
  const socket=new WebSocket(url), peers=new Map();
- const requested=communicationMode(chatMode);let communication=requested;
  let id=null,timer,done=false,lastSend=-Infinity,n=0;
  const send=m=>{if(socket.readyState!==1||socket.bufferedAmount>=8192)return false;try{socket.send(JSON.stringify(m));return true;}catch{return false;}};
  const refresh=()=>{if(id&&!done)onMode('online',peers.size,[...peers.values()].some(p=>p.channel?.readyState==='open'));};
@@ -51,7 +50,7 @@ export function joinRoom({url,getProfile,onMode,onPeer,onLeave,onPose,onChat=()=
   if(done)return;const m=decode(e.data);if(!m)return;
   if(m.t==='end'){finish(m.reason);return;}
   if(m.t==='welcome'&&!id&&m.v===VERSION){
-   clearTimeout(timer);id=m.id;communication=m.communication===undefined?requested:m.communication;for(const p of m.peers??[])added(p);refresh();return;
+   clearTimeout(timer);id=m.id;for(const p of m.peers??[])added(p);refresh();return;
   }
   if(!id)return;
   if(m.t==='join')added(m);
@@ -59,13 +58,11 @@ export function joinRoom({url,getProfile,onMode,onPeer,onLeave,onPose,onChat=()=
   if(m.t==='leave'&&p){peers.delete(p.id);p.pc?.close();onLeave(p.id);refresh();}
   if(m.t==='profile'&&p)onPeer(p.id,profile(m.profile));
   if(m.t==='pose'&&p){const v=pose(m.pose);if(v)acceptPose(p,v);}
-  if(m.t==='chat'&&requested==='free'&&communication==='free'&&(p||m.id===id))onChat(m.id===id?null:m.id,chat(m.text));
-  if(m.t==='phrase'&&requested==='preset'&&communication==='preset'&&(p||m.id===id)&&validPhrase(m.phrase))onPhrase(m.id===id?null:m.id,m.phrase);
+  if(m.t==='phrase'&&(p||m.id===id)&&validPhrase(m.phrase))onPhrase(m.id===id?null:m.id,m.phrase);
   if(m.t==='signal'&&p)p.chain=p.chain.then(()=>handleSignal(p,m.signal)).catch(()=>{});
  };
  return {close:()=>finish('left'),profile(value){send({t:'profile',profile:value});},
- phrase(value){return !!id&&requested==='preset'&&communication==='preset'&&validPhrase(value)&&send({t:'phrase',phrase:value});},
- chat(s){if(!id||requested!=='free'||communication!=='free')return false;const value=chat(s);return !!value&&send({t:'chat',text:value});},
+ phrase(value){return !!id&&validPhrase(value)&&send({t:'phrase',phrase:value});},
  tick(value,stamp){
   if(!id||done||!peers.size||stamp-lastSend<110)return;
   const v=pose({...value,n:++n});if(!v)return;lastSend=stamp;

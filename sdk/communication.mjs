@@ -8,8 +8,6 @@ export const PHRASES=Object.freeze({
 export const PHRASE_IDS=Object.freeze(Object.keys(PHRASES));
 export const validPhrase=value=>typeof value==='string'&&Object.hasOwn(PHRASES,value);
 export const phraseText=(id,language)=>validPhrase(id)?PHRASES[id][language==='zh'?'zh':'en']:null;
-// An unset or misspelled mode must never accidentally allow text.
-export const communicationMode=value=>value==='free'?'free':'preset';
 export function mountPresetCommunication({form,language,subscribe=()=>()=>{},send,focusScene=()=>{}}){
  const doc=form.ownerDocument;
  const btn=doc.createElement('button'),panel=doc.createElement('div');

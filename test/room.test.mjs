@@ -8,14 +8,14 @@ const init=(room)=>{
  return {frames,closed,s,send:o=>s?.receive(JSON.stringify(o))};
 };
 test('capacity, signal targeting, sender identity, chat limits, cleanup',()=>{
- let now=60_000; const room=createRoom({now:()=>now,chatMode:"free"}),a=init(room),b=init(room);
+ let now=60_000; const room=createRoom({now:()=>now}),a=init(room),b=init(room);
  a.send(hello);b.send(hello);const denied=init(room);
  assert.equal(denied.frames[0].reason,'full');assert.equal(denied.closed[0][0],4004);
  const aId=a.frames[0].id,bId=b.frames[0].id;
  assert.deepEqual(b.frames[0].peers,[{id:aId,profile:hello.profile}]);
- a.send({t:'chat',text:'  <b>hi</b>\n这里 ',id:bId});
- assert.deepEqual(b.frames.at(-1),{t:'chat',id:aId,text:'<b>hi</b> 这里'});
- a.send({t:'chat',text:'too fast'});assert.notEqual(b.frames.at(-1).text,'too fast');
+ a.send({t:'phrase',phrase:'hello'});
+ assert.deepEqual(b.frames.at(-1),{t:'phrase',id:aId,phrase:'hello'});
+ a.send({t:'phrase',phrase:'thanks'});assert.equal(b.frames.at(-1).phrase,'hello');
  a.send({t:'signal',to:bId,signal:{kind:'offer',sdp:'demo'}});assert.equal(b.frames.at(-1).id,aId);
  const pose={n:1,x:0,y:0,z:-2,yaw:0,state:'walk'};
  a.send({t:'pose',pose});assert.deepEqual(b.frames.at(-1),{t:'pose',id:aId,pose});

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRoom} from '../room/core.mjs';
-import {PHRASE_IDS,phraseText,communicationMode} from '../sdk/communication.mjs';
+import {PHRASE_IDS,phraseText} from '../sdk/communication.mjs';
 
 function guest(room){
  const inbox=[];
@@ -26,12 +26,4 @@ test('preset mode delivers exactly the five allowlisted IDs, not arbitrary paylo
  assert.deepEqual(b.inbox.filter(x=>x.t==='phrase').map(x=>x.phrase),PHRASE_IDS);
  assert.deepEqual(b.inbox.filter(x=>x.t==='chat'),[]);
  assert.ok(b.inbox.filter(x=>x.t==='phrase').every(x=>!Object.hasOwn(x,'text')));
-});
-test('explicit free mode ignores phrase messages and accepts free text; typo stays preset',()=>{
- assert.equal(communicationMode('FREE'),'preset');
- const room=createRoom({chatMode:'free'}),a=guest(room),b=guest(room);
- assert.equal(a.inbox[0].communication,'free');
- a.emit({t:'phrase',phrase:'hello'});a.emit({t:'chat',text:'test free mode'});
- assert.equal(b.inbox.filter(x=>x.t==='phrase').length,0);
- assert.deepEqual(b.inbox.filter(x=>x.t==='chat').map(x=>x.text),['test free mode']);
 });
