@@ -2,6 +2,13 @@
   "version": 1,
   "worlds": [
     {
+      "key": "d",
+      "name": "浮空枢纽",
+      "english": "Sky Hub",
+      "image": "https://world-links-sky-ruins.rockeymen.workers.dev/cover-d.webp",
+      "url": "https://world-links-sky-ruins.rockeymen.workers.dev/"
+    },
+    {
       "key": "a",
       "name": "雾松湖",
       "english": "Pine Lake",
@@ -21,13 +28,6 @@
       "english": "Daybreak City",
       "image": "https://world-links-daybreak-city.rockeymen.workers.dev/cover-c.webp",
       "url": "https://world-links-daybreak-city.rockeymen.workers.dev/"
-    },
-    {
-      "key": "d",
-      "name": "浮空枢纽",
-      "english": "Sky Hub",
-      "image": "https://world-links-sky-ruins.rockeymen.workers.dev/cover-d.webp",
-      "url": "https://world-links-sky-ruins.rockeymen.workers.dev/"
     },
     {
       "key": "starry-night",
